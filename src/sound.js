@@ -1,5 +1,5 @@
 // Air and a low chord for each place, made in the browser. Off until the visitor turns it on.
-const PLACE = { port: [420, .5, [146.8, 220, 293.7]], skyway: [900, 1, [110, 164.8, 220]], studio: [180, .25, [130.8, 196, 311.1]], yard: [520, .6, [123.5, 185, 277.2]], moon: [330, .55, [98, 146.8, 246.9]], orbit: [600, .6, [146.8, 220, 370]] }
+const PLACE = { port: [420, .5, [146.8, 220, 293.7]], skyway: [900, 1, [110, 164.8, 220]], studio: [180, .25, [130.8, 196, 311.1]], yard: [520, .6, [123.5, 185, 277.2]], mars: [330, .55, [98, 146.8, 246.9]], orbit: [600, .6, [146.8, 220, 370]] }
 let x, out, band, windGain, osc, on = false, at = 'port'
 function build() {
   x = new AudioContext(); out = x.createGain(); out.gain.value = 0; out.connect(x.destination)

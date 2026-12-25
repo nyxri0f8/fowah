@@ -19,9 +19,9 @@ export function welcome(name, picks) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fffdfa">
 <tr><td style="background:#ff5c1a;padding:26px 32px;font:800 30px/1 Helvetica,Arial,sans-serif;letter-spacing:1px;color:#4a0d05">FOWAH</td></tr>
 <tr><td style="padding:34px 32px 16px"><p style="${css}">${hi}</p>${p.map(t => `<p style="${css}">${t}</p>`).join('')}
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 26px"><tr><td style="background:#0b4a3b"><a href="${BROCHURE}" style="display:inline-block;padding:15px 24px;font:700 16px/1 Helvetica,Arial,sans-serif;color:#fffdfa;text-decoration:none">Download the brochure</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 26px"><tr><td style="background:#0b0d12"><a href="${BROCHURE}" style="display:inline-block;padding:15px 24px;font:700 16px/1 Helvetica,Arial,sans-serif;color:#fffdfa;text-decoration:none">Download the brochure</a></td></tr></table>
 <p style="${css}">${end}</p><p style="${css}">The FOWAH team</p></td></tr>
-<tr><td style="background:#0b4a3b;padding:20px 32px;font:400 14px/1.5 Helvetica,Arial,sans-serif;color:#fffdfa">Technology built around your business<br><a href="https://fowah.net" style="color:#ffbe3d">fowah.net</a></td></tr>
+<tr><td style="background:#0b0d12;padding:20px 32px;font:400 14px/1.5 Helvetica,Arial,sans-serif;color:#fffdfa">Technology built around your business<br><a href="https://fowah.net" style="color:#ff8a4a">fowah.net</a></td></tr>
 </table></td></tr></table></body></html>`,
   }
 }

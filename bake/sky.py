@@ -1,4 +1,4 @@
-"""Skies as real light: one wide picture per place, bright values kept. python sky.py [port avenue yard moon orbit]"""
+"""Skies as real light: one wide picture per place, bright values kept. python sky.py [port avenue yard mars orbit]"""
 import numpy as np, os, sys, time
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'); os.makedirs(OUT, exist_ok=True); W, H = 6144, 3072; F = np.float32
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lin = lambda h: np.array([(lambda v: v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4)(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5)], F)
@@ -85,11 +85,14 @@ def avenue():
     S = (.5, .42, .35); im = rows(lambda d: base(d, '#070b1e', '#182650', '#584664', '#0c0b14', .30) * .75 + towns(d, (1., .42, .24), 9, .14)); im += stars(2, 16000, .35) * ss(.2, .6, dirs()[..., 1:2]); im = planet(im, (-.10, .36, -1), .15, (-.4, .9, .25), S, ('#5b4a6e', '#a58ab0', '#ecd2cc'), .75, ring=(1.4, 2.05), air='#ffb4a4', glow=.12, seed=4.); return clouds(im, 5.1, .02, '#6a4a60', '#201c36', .55, .85, lambda d: towns(d, (1., .40, .22), 4, .10))
 def yard():
     S = (-.72, .10, -.62); im = rows(lambda d: base(d, '#061432', '#1f4c7c', '#d59a78', '#0c1118', .34) * .75 + np.array([1., .42, .16], F) * (np.maximum(d @ unit(S), 0) ** 7 * np.exp(-np.maximum(d[..., 1], 0) * 6) * .75)[..., None]); im += stars(3, 9000, .2) * ss(.45, .8, dirs()[..., 1:2]); im = planet(im, (-.62, .42, -1), .115, (.3, .9, .2), S, ('#4f7484', '#93b4bc', '#e6e2d6'), .50, air='#bfe0ff', glow=.10, seed=7.); return clouds(im, 8.3, .04, '#e08a5c', '#3a3c5a', .50, .82)
-def moon():
-    S = (.62, .42, .5); im = rows(lambda d: base(d, '#02050e', '#05101f', '#0c2632', '#03080e', .24) * .8); b = (.5, .6, -.6); w, h = W // 3, H // 3; im += (stars(4, 42000, .34) + stars(5, 150000, .17, b)) * ss(.0, .25, dirs()[..., 1:2]); im = planet(im, (.30, .21, -1), .185, (-.35, .9, .2), S, ('#3d6470', '#86aeb4', '#e4ece4'), .62, ring=(1.45, 2.1), air='#9fe0ff', glow=.10, seed=9., veil=.35); return aurora(im, 9.)
+def mars():   # a clear afternoon over the red desert: deep blue above, dust and gold along the horizon
+    S = unit((-.80, .44, .36)); sky = lambda d: base(d, '#1d3a68', '#7898c4', '#f3c79c', '#7a4326', .40) * .80 + np.array([1., .60, .36], F) * (np.exp(-np.maximum(d[..., 1], 0) * 13) * .14)[..., None]; q = rows(sky)
+    im = planet(q.copy(), (.36, .30, -1), .20, (-.30, .92, .24), S, ('#8e7466', '#c9ae9a', '#efe2d2'), .80, gas=False, air='#cfdcff', glow=.05, seed=6., veil=.97); im = planet(im, (-.34, .50, -1), .036, (.1, 1, .1), S, ('#8f9298', '#c4c4c2', '#e8e4dc'), .75, gas=False, glow=.02, veil=.98, seed=2.)
+    k = .22 + .60 * ss(.42, .04, dirs()[..., 1:2]); im = im * (1 - k) + np.maximum(q, im * .5) * k   # daylight in front of the moons
+    im = im + rows(lambda d: np.array([1., .82, .60], F) * (np.maximum(d @ S, 0) ** 6 * .20 + np.maximum(d @ S, 0) ** 80 * .6)[..., None]); return clouds(im, 4.4, .16, '#fff0e0', '#d8bca8', .40, .50)
 def orbit():
     S = (.30, .155, -1); b = unit((.5, .75, .45)); im = up(np.concatenate([(lambda d: (np.array([.30, .24, .22]) * (np.exp(-(d @ b) ** 2 * 20) * np.clip(.42 + fbm(d * 3.1 + 2, 7), 0, 1) ** 2 * (1 - .85 * ss(.05, .35, fbm(d * 4.4 + 9, 6, ridge=True) * np.exp(-(d @ b) ** 2 * 60))))[..., None] * .35 + .0006))(dirs(W // 2, H // 2, slice(i * H // 16, (i + 1) * H // 16))) for i in range(8)]).astype(F), 2); im += stars(6, 90000, .6) + stars(7, 260000, .28, b); return earth(im, S)
 if __name__ == '__main__':
     import cv2
-    for n in sys.argv[1:] or ['port', 'avenue', 'yard', 'moon', 'orbit']:
+    for n in sys.argv[1:] or ['port', 'avenue', 'yard', 'mars', 'orbit']:
         t = time.time(); im = np.maximum(globals()[n](), 0).astype(F); np.save(f'{OUT}/sky-{n}.npy', im.astype(np.float16)); s = cv2.resize(im, (1024, 512), interpolation=cv2.INTER_AREA); s = cv2.GaussianBlur(np.concatenate([s, s, s], 1), (0, 0), 14)[:, 1024:2048]; np.save(f'{OUT}/haze-{n}.npy', s.astype(np.float16)); a = np.clip(im[::-1] * 1.0, 0, None); a = np.clip(a * (2.51 * a + .03) / (a * (2.43 * a + .59) + .14), 0, 1) ** (1 / 2.2); cv2.imwrite(f'{OUT}/sky-{n}.jpg', cv2.resize((a * 255).astype(np.uint8)[..., ::-1], (1536, 768), interpolation=cv2.INTER_AREA)); print(n, f'{time.time() - t:.0f}s', flush=True)

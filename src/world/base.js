@@ -48,20 +48,6 @@ export function air(o) {   // colours of one world's sky and light, shared by ev
 }
 export const mat = (A, vert, frag, uniforms = {}, opt = {}) => new THREE.ShaderMaterial({ uniforms: { ...A, ...uniforms }, vertexShader: vert, fragmentShader: GLSL + frag, ...opt })
 
-/* ---------- the shape of the moon's shore, from bake/terrain.py. Its picture comes from the photos ---------- */
-export async function land(name, { size, low, high, at = [0, 0, 0], focus = [0, 0], dense = .3, cells = 420, shape }) {
-  const bm = await createImageBitmap(await (await fetch(`/w/${name}-h.webp`)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), cv = document.createElement('canvas'); cv.width = cv.height = 513; const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(bm, 0, 0); const px = cx.getImageData(0, 0, 513, 513).data
-  const H = new Float32Array(513 * 513); for (let i = 0; i < H.length; i++) H[i] = low + (px[i * 4] * 256 + px[i * 4 + 1]) / 65535 * (high - low)
-  const raw = (x, z) => { const u = Math.min(511.999, Math.max(0, (x / size + .5) * 512)), v = Math.min(511.999, Math.max(0, (z / size + .5) * 512)), i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * 513 + i; return (H[k] * (1 - a) + H[k + 1] * a) * (1 - b) + (H[k + 513] * (1 - a) + H[k + 514] * a) * b }
-  const height = (x, z) => shape ? shape(x, z, raw(x, z)) : raw(x, z)
-  const n = small ? Math.round(cells * .55) : cells, pos = new Float32Array((n + 1) ** 2 * 3), uv = new Float32Array((n + 1) ** 2 * 2), idx = new Uint32Array(n * n * 6), e = size / 2
-  const place = (i, f) => { const u = i / n * 2 - 1, s = Math.abs(u); return f + (u < 0 ? -(e + f) : e - f) * (dense * s + (1 - dense) * s ** 3) }
-  for (let j = 0, k = 0; j <= n; j++) for (let i = 0; i <= n; i++, k++) { const x = place(i, focus[0]), z = place(j, focus[1]); pos[k * 3] = x; pos[k * 3 + 1] = height(x, z); pos[k * 3 + 2] = z; uv[k * 2] = x / size + .5; uv[k * 2 + 1] = z / size + .5 }
-  for (let j = 0, k = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; idx[k++] = a; idx[k++] = a + n + 1; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + n + 1; idx[k++] = a + n + 2 }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1))
-  return g.translate(...at)
-}
-
 /* ---------- still water that mirrors the world ---------- */
 export function water(A, { deep = '#06131c', size = 700, rip = [], calmness = 1, tint = '#ffffff', dark = .25 }) {
   const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: small ? 0 : 2 }), vc = new THREE.PerspectiveCamera(), M = new THREE.Matrix4(), t = V3(), p = V3(), dir = V3()

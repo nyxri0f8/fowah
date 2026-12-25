@@ -30,10 +30,10 @@
 
 <header class="bar">
   <a class="logo" href="#top" aria-label="FOWAH, back to top">FOWAH</a>
-  <nav class="dots" aria-label="Parts of this page"><a href="#top">The hunch</a><a href="#familiar">Sound familiar?</a><a href="#services">What we do</a><a href="#process">How we work</a><a href="#promises">Our promises</a><a href="#contact">Contact</a></nav>
-  <a class="bar__chat" href="#chat">Start a first chat</a>
-  <button class="bar__menu" type="button" id="open" aria-haspopup="dialog"><span>Menu</span><i aria-hidden="true"></i></button>
-  <i class="bar__mark" aria-hidden="true"></i>
+  <div class="bar__tools">
+    <a class="bar__chat" href="#chat">Start a first chat</a>
+    <button class="bar__menu" type="button" id="open" aria-haspopup="dialog"><span>Menu</span><i aria-hidden="true"></i></button>
+  </div>
 </header>
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu__top"><a class="logo" href="#top" aria-label="FOWAH, back to top">FOWAH</a><form method="dialog"><button class="bar__menu is-open"><span>Close</span><i aria-hidden="true"></i></button></form></div>
@@ -42,11 +42,11 @@
     <a href="#familiar"><b>Sound familiar?</b><span>The skyway</span></a>
     <a href="#services"><b>What we do</b><span>The workshop</span></a>
     <a href="#process"><b>How we work</b><span>The launch site</span></a>
-    <a href="#promises"><b>Our promises</b><span>The ice moon</span></a>
+    <a href="#promises"><b>Our promises</b><span>The red planet</span></a>
     <a href="#contact"><b>Contact</b><span>Orbit</span></a>
   </nav>
   <div class="menu__side">
-    <nav aria-label="Services"><h2>Services</h2><a href="/services/technology-consulting/">Technology consulting</a><a href="/services/custom-software/">Custom software</a><a href="/services/web-and-mobile-apps/">Web and mobile apps</a><a href="/services/process-automation/">Process automation</a><a href="/services/system-integration/">System integration</a><a href="/services/maintenance-and-support/">Maintenance and support</a></nav>
+    <nav aria-label="Services"><h2>Services</h2><a href="/services/technology-consulting/">Technology consulting</a><a href="/services/custom-software/">Custom software</a><a href="/services/web-and-mobile-apps/">Web and mobile apps</a><a href="/services/process-automation/">Process automation</a><a href="/services/system-integration/">System integration</a><a href="/services/security-and-encryption/">Security and encryption</a><a href="/services/maintenance-and-support/">Maintenance and support</a></nav>
     <div><h2>Say hello</h2><a href="mailto:hello@fowah.net">hello@fowah.net</a><a href="/FOWAH-Brochure.pdf" download>Download the brochure</a></div>
   </div>
 </dialog>
@@ -70,8 +70,8 @@
     </div></div></div>
     <div class="beat l" data-beat><div class="beat__in"><div class="say">
       <h2><s>Software</s> Technology as a Service.</h2>
-      <p>We’re a technology consultancy and custom software team. We help you:</p>
-      <ul><li>decide what to build</li><li>test it with your team</li><li>keep it running after launch</li></ul>
+      <p>We’re a technology consultancy, custom software and security team. We help you:</p>
+      <ul><li>decide what to build</li><li>test it with your team</li><li>keep it running and protected after launch</li></ul>
       <div class="acts"><a class="go" href="#chat">Start a first chat</a><a class="txt" href="#services">What we do</a></div>
     </div></div></div>
   </section>
@@ -97,6 +97,7 @@
     <div class="beat l srv" data-beat id="web-and-mobile-apps"><div class="beat__in"><div class="say"><h3>Web and mobile apps</h3><p>We design websites, online stores and apps for your customers and staff.</p><a class="go go--line" href="/services/web-and-mobile-apps/">See what we’ll do<span class="sr"> in web and mobile apps</span></a></div></div></div>
     <div class="beat l srv" data-beat id="process-automation"><div class="beat__in"><div class="say"><h3>Process automation</h3><p>We automate routine work such as routing enquiries and sending reminders.</p><a class="go go--line" href="/services/process-automation/">See what we’ll do<span class="sr"> in process automation</span></a></div></div></div>
     <div class="beat l srv" data-beat id="system-integration"><div class="beat__in"><div class="say"><h3>System integration</h3><p>We connect the tools you use so a change in one updates the others.</p><a class="go go--line" href="/services/system-integration/">See what we’ll do<span class="sr"> in system integration</span></a></div></div></div>
+    <div class="beat l srv" data-beat id="security-and-encryption"><div class="beat__in"><div class="say"><h3>Security and encryption</h3><p>We set up security agents that guard your servers and applications, and we encrypt your websites and databases.</p><a class="go go--line" href="/services/security-and-encryption/">See what we’ll do<span class="sr"> in security and encryption</span></a></div></div></div>
     <div class="beat l srv" data-beat id="maintenance-and-support"><div class="beat__in"><div class="say"><h3>Maintenance and support</h3><p>We fix bugs, maintain security and adapt your software as your needs change.</p><a class="go go--line" href="/services/maintenance-and-support/">See what we’ll do<span class="sr"> in maintenance and support</span></a></div></div></div>
   </section>
 
@@ -109,7 +110,7 @@
     <div class="beat r" data-beat><div class="beat__in"><div class="say step"><b>5</b><h3>Keep improving</h3><p>We can handle updates and fixes after launch. As you grow, we’ll adapt the software to the way your team works.</p></div></div></div>
   </section>
 
-  <section class="world" id="promises" data-world="moon" data-place="The ice moon" aria-labelledby="h-prom">
+  <section class="world" id="promises" data-world="mars" data-place="The red planet" aria-labelledby="h-prom">
     <div class="beat l" data-beat><div class="beat__in"><div class="say big"><h2 id="h-prom">What counts as a win?</h2><p>For an order desk, it might be entering each sale just once. For a customer, it might be getting a reply the same day. We agree with you on what success looks like before we build.</p></div></div></div>
     <div class="beat r" data-beat><div class="beat__in"><div class="say"><h3>Your goals come first</h3><p>If a simpler process will solve the problem without new software, we’ll say so.</p></div></div></div>
     <div class="beat l" data-beat><div class="beat__in"><div class="say"><h3>A scope that fits your budget</h3><p>We separate what you need for launch from what can wait, so you can choose where to invest.</p></div></div></div>
@@ -148,9 +149,9 @@
     </div>
     <footer class="foot" data-beat>
       <div class="foot__cols">
-        <p>A technology consultancy and custom software team.</p>
+        <p>A technology consultancy, custom software and security team.</p>
         <nav aria-label="Explore"><h2>Explore</h2><a href="#top">The hunch</a><a href="#services">What we do</a><a href="#process">How we work</a><a href="#promises">Our promises</a></nav>
-        <nav aria-label="Our services"><h2>Services</h2><a href="/services/technology-consulting/">Technology consulting</a><a href="/services/custom-software/">Custom software</a><a href="/services/web-and-mobile-apps/">Web and mobile apps</a><a href="/services/process-automation/">Process automation</a><a href="/services/system-integration/">System integration</a><a href="/services/maintenance-and-support/">Maintenance and support</a></nav>
+        <nav aria-label="Our services"><h2>Services</h2><a href="/services/technology-consulting/">Technology consulting</a><a href="/services/custom-software/">Custom software</a><a href="/services/web-and-mobile-apps/">Web and mobile apps</a><a href="/services/process-automation/">Process automation</a><a href="/services/system-integration/">System integration</a><a href="/services/security-and-encryption/">Security and encryption</a><a href="/services/maintenance-and-support/">Maintenance and support</a></nav>
         <div><h2>Contact</h2><a href="mailto:hello@fowah.net">hello@fowah.net</a><a href="#chat">Start a first chat</a><a href="/FOWAH-Brochure.pdf" download>Download the brochure</a></div>
       </div>
       <p class="foot__big" aria-hidden="true">FOWAH</p>

@@ -1,10 +1,10 @@
 import { $, $$, calm, root, lenis, go, world, loop, soundAt, mark } from './common.js'
 
 /* ---------- where the scroll is in the journey ---------- */
-const chapters = $$('.world').map(el => ({ el, name: el.dataset.world, place: el.dataset.place, beats: $$('[data-beat]', el).map(b => ({ el: b })) }))
+const chat = $('#chat'), chapters = $$('.world').map(el => ({ el, name: el.dataset.world, place: el.dataset.place, beats: $$('[data-beat]', el).map(b => ({ el: b })) }))
 const all = chapters.flatMap(c => c.beats.map(b => Object.assign(b, { c })))
-let vh = innerHeight
-function measure() { vh = innerHeight; const y = scrollY; for (const b of all) { const r = b.el.getBoundingClientRect(); b.top = r.top + y; b.h = r.height; b.pin = b.el.classList.contains('beat') } for (const c of chapters) { c.top = c.beats[0].top; c.bottom = c.beats.at(-1).top + c.beats.at(-1).h } }
+let vh = innerHeight, form = 1e9
+function measure() { vh = innerHeight; const y = scrollY; form = chat.getBoundingClientRect().top + y; for (const b of all) { const r = b.el.getBoundingClientRect(); b.top = r.top + y; b.h = r.height; b.pin = b.el.classList.contains('beat') } for (const c of chapters) { c.top = c.beats[0].top; c.bottom = c.beats.at(-1).top + c.beats.at(-1).h } }
 const beatAt = (c, y) => { const B = c.beats; let i = 0; while (i < B.length - 1 && y >= B[i + 1].top) i++; return i - .5 + (y - B[i].top) / B[i].h }
 // how each place turns into the next: 0 through the robot's core, 1 along the contour lines, 2 up through cloud
 const JOIN = [0, 0, 0, 0, 2]
@@ -12,6 +12,7 @@ const REACH = .42
 
 const place = $('#place'), part = $('#part')
 let here = -1
+const flags = {}, flag = (k, v) => { if (flags[k] !== v) document.body.classList.toggle(k, flags[k] = v) }
 for (const b of all) b.shade = b.el.classList.contains('hero') ? null : (b.el.classList.contains('r') ? 'r' : 'l') + ($('.say ul', b.el) || $$('.say p', b.el).length > 2 ? '+' : '')   // + is a long text
 function step(now, dt) {
   const y = scrollY + vh / 2; let i = 0; while (i < chapters.length - 1 && y > chapters[i].bottom) i++
@@ -20,12 +21,11 @@ function step(now, dt) {
   const top = scrollY
   let want = null; for (const q of all) { if (!q.pin) continue; const on = top > q.top - vh * .3 && top < q.top + q.h - vh * .74; if (on !== q.on) { q.on = on; q.el.classList.toggle('on', on) } if (on && q.shade) want = q.shade }
   if (i !== here) { here = i; place.textContent = c.place; part.textContent = `${i + 1} of ${chapters.length}`; soundAt(c.name); mark(i) }
-  document.body.classList.toggle('first', scrollY < vh * .35); document.body.classList.toggle('solid', scrollY > chat.offsetTop - vh * .3); document.body.classList.toggle('low', scrollY > chat.offsetTop - vh * .5)
+  flag('first', top < vh * .35); flag('solid', top > form - vh * .3); flag('low', top > form - vh * .5)
   if (engine) wanted(i)
   if (b && engine && !engine.ready(b.name)) { b = null; mix = 0; if (a !== c && engine.ready(c.name)) a = c }
   return { a: a.name, ab: beatAt(a, y), b: b?.name, bb: b && beatAt(b, y), mix, kind, dark: want }
 }
-const chat = $('#chat')
 let engine, asked = -1
 const wanted = i => {   // this place first, then its neighbours, then quietly the rest
   if (i === asked) return; asked = i; const L = [i, i + 1, i - 1].filter(k => chapters[k]).map(k => chapters[k].name); (async () => { await engine.near(L); for (const n of L) { if (n !== L[0]) await still(); await engine.load(n).wait } })().then(rest, () => setTimeout(() => { asked = -1 }, 3000))   // a dropped connection: try again
@@ -39,7 +39,7 @@ if (location.hash.length > 1) { const t = document.getElementById(location.hash.
 world($('#world'), chapters[0].name, undefined, chapters[1].name).then(e => { engine = e; window.fowah = e; measure(); loop(e, step); setTimeout(() => root.classList.add('ready'), 60) })
 
 /* ---------- the form ---------- */
-const picks = new Set, NAMES = ['Technology consulting', 'Custom software', 'Web and mobile apps', 'Process automation', 'System integration', 'Maintenance and support'], slug = s => s.toLowerCase().replaceAll(' ', '-')
+const picks = new Set, NAMES = ['Technology consulting', 'Custom software', 'Web and mobile apps', 'Process automation', 'System integration', 'Security and encryption', 'Maintenance and support'], slug = s => s.toLowerCase().replaceAll(' ', '-')
 function showPicks() { const p = $('#picked'); p.hidden = !picks.size; p.replaceChildren(...[...picks].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n + ' ×'; b.setAttribute('aria-label', `Remove ${n}`); b.onclick = () => { picks.delete(n); showPicks() }; return b })) }
 const want = NAMES.find(n => slug(n) === new URLSearchParams(location.search).get('pick')); if (want) { picks.add(want); showPicks() }
 const HINT = 'We’ll email you our brochure and reply to the same address.', MAIL = 'hello@fowah.net', val = id => $(id).value.trim()

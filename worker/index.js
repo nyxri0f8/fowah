@@ -4,7 +4,7 @@ import { welcome } from './welcome.js'
 const TO = 'hello@fowah.net'
 const SITE = 'FOWAH website <website@fowah.net>'   // enquiries come from here; replying goes to the visitor
 const HELLO = 'FOWAH <hello@fowah.net>'            // welcome emails come from here
-export const SERVICES = ['Technology consulting', 'Custom software', 'Web and mobile apps', 'Process automation', 'System integration', 'Maintenance and support']
+export const SERVICES = ['Technology consulting', 'Custom software', 'Web and mobile apps', 'Process automation', 'System integration', 'Security and encryption', 'Maintenance and support']
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const line = (v, max) => (typeof v === 'string' ? v : '').replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, ' ').trim().slice(0, max)

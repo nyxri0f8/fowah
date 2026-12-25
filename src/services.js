@@ -1,10 +1,12 @@
-// The six services. title and desc are what Google shows. Lines marked b come straight from the client brochure; the "does" steps restate its process and promises for that service.
+// The seven services. title and desc are what Google shows. Lines marked b come straight from the client brochure; the "does" steps restate its process and promises for that service.
 const F = {
   repeat: ['Repetitive work', 'Your team retypes orders, chases approvals or rebuilds the same report every week.'],
   scattered: ['Scattered information', 'Finding one customer’s history means searching through inboxes, spreadsheets and chat.'],
   split: ['Disconnected systems', 'A sale appears in your online store, but someone still has to update the stock count by hand.'],
   outgrown: ['Software you’ve outgrown', 'Your team keeps a separate spreadsheet because the main system can’t handle a new process.'],
   options: ['Too many options', 'You’re weighing up a new tool, a custom build or a simpler change to how people work.'],
+  unwatched: ['Nobody on watch', 'Your servers run day and night, but no one checks who is trying to get in.'],
+  readable: ['Data anyone could read', 'Customer details sit in a database in plain text, so one leaked password could expose them all.'],
   idea: ['An untested idea', 'You’ve spotted a better way to serve customers, but you need a way to try it on a small scale.'],
 }
 export const SERVICES = [
@@ -64,9 +66,20 @@ export const SERVICES = [
     ],
   },
   {
+    slug: 'security-and-encryption', title: 'Security agents and encryption for servers, apps and data', desc: 'Security agents that watch your servers and applications, plus encryption for your websites and databases. We check first, then protect what matters most.', name: 'Security and encryption',
+    b: 'We set up security agents that guard your servers and applications, and we encrypt your websites and databases.', known: [F.unwatched, F.readable],
+    scene: 'a shield with a lock floating as a hologram above a robot’s open hand',
+    does: [
+      ['Check what needs protecting', 'We go through your servers, applications and data with you, and agree what to protect first.'],
+      ['Guard your servers', 'Security agents watch your servers for unusual activity and raise an alert, so a problem doesn’t go unnoticed.'],
+      ['Guard your applications', 'Agents for your web and mobile apps look for weak spots and suspicious requests. We fix what they find with you.'],
+      ['Encrypt your sites and databases', 'We encrypt the data that travels to and from your website and the records stored in your databases.'],
+    ],
+  },
+  {
     slug: 'maintenance-and-support', title: 'Software maintenance and support', desc: 'We fix bugs, maintain security and adapt your software as your needs change. You can come back to the same team that built it.', name: 'Maintenance and support',
     b: 'We fix bugs, maintain security and adapt your software as your needs change.', known: [F.outgrown, F.repeat],
-    scene: 'a shield with a tick floating as a hologram above a robot’s open hand',
+    scene: 'a wrench floating as a hologram above a robot’s open hand',
     does: [
       ['Fix what breaks', 'Tell us about a task that went wrong. We find the bug, fix it and check it against everyday work.'],
       ['Maintain security', 'We keep your software secure and up to date after launch.'],

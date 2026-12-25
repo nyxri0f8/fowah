@@ -4,7 +4,7 @@ import Lenis from 'lenis'
 import { loader } from './loader.js'
 export const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)]
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement
-export const lenis = calm ? null : new Lenis({ lerp: .075, wheelMultiplier: .9, anchors: true })
+export const lenis = calm ? null : new Lenis({ lerp: .115, anchors: true })
 export const go = (el, now) => { const y = typeof el === 'number' ? el : el.getBoundingClientRect().top + scrollY + 1; lenis ? lenis.scrollTo(y, { immediate: now, duration: 2.2, force: true }) : scrollTo(0, y) }
 
 const menu = $('#menu')
@@ -12,15 +12,10 @@ $('#open').addEventListener('click', () => { menu.showModal(); lenis?.stop() })
 menu.addEventListener('close', () => lenis?.start())
 menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) menu.close() })
 
-// the marker on the top bar: under the part you are in, or the one you point at
-const bar = $('.bar'), tag = $('.bar__mark'), parts = $$('.dots a'); let now = -1
-const under = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el), l = parseFloat(s.paddingLeft), w = r.width - l - parseFloat(s.paddingRight); tag.style.width = w + 'px'; tag.style.translate = r.left + l + 'px 0' }
-export const mark = (i = now) => {
-  now = i; parts.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); $('.bar__chat', bar).toggleAttribute('data-here', i === parts.length - 1 && !!parts[1].offsetWidth); if (i < 0) return
-  if (!parts[1].offsetWidth) { const w = innerWidth / parts.length; tag.style.width = w * (i + 1) + 'px'; tag.style.translate = '0 0' } else under(i === 0 ? $('.logo', bar) : i === parts.length - 1 ? $('.bar__chat', bar) : parts[i])
-}
-for (const el of [$('.logo', bar), ...parts, $('.bar__chat', bar)]) { el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && under(el)); el.addEventListener('pointerleave', () => mark()) }
-addEventListener('resize', () => mark()); document.fonts.ready.then(() => mark())
+// the menu shows which part you are in
+const parts = $$('.menu__main a')
+export const mark = i => parts.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))
+let was = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - was) < 6) return; document.body.classList.toggle('down', y > was); was = y }, { passive: true })
 
 const btn = $('#sound')
 let snd
@@ -35,7 +30,7 @@ export async function world(canvas, first, arg, second) {   // null when the bro
     const late = setTimeout(() => root.classList.add('ready'), 9000)   // never hold the words back for long
     if (second) e.keep = [first, second]
     try { await e.load(first, arg).wait; e.tune(first); if (second) await Promise.race([e.load(second).wait.then(() => { e.worlds[second].photo.feed(true); e.rehearse(first, second) }).catch(() => {}), new Promise(r => setTimeout(r, 4000))])
-      if (second) { const T = performance.now(); for (const n of ['studio', 'yard', 'moon', 'orbit']) if (performance.now() - T < 1300) await Promise.race([e.load(n).wait?.catch(() => {}), new Promise(r => setTimeout(r, 1500))]) }   // the shapes of the other places; their photos come later
+      if (second) { const T = performance.now(); for (const n of ['studio', 'yard', 'mars', 'orbit']) if (performance.now() - T < 1300) await Promise.race([e.load(n).wait?.catch(() => {}), new Promise(r => setTimeout(r, 1500))]) }   // the shapes of the other places; their photos come later
     } finally { clearInterval(t); clearTimeout(late) }
     await write.done(); return e
   } catch (err) { console.error(err); return plain() }

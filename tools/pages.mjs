@@ -11,7 +11,7 @@ const header = away(part('<header', '<canvas')), footer = away(home.slice(home.i
 const stage = '<canvas id="world" aria-hidden="true"></canvas>\n<div class="veil" id="veil" aria-hidden="true"></div>\n'
 const SITE = 'https://fowah.net'
 // Facts about the company for search engines (schema.org). Only what the brochure and the site already say.
-const ORG = { '@type': 'Organization', '@id': SITE + '/#company', name: 'FOWAH', alternateName: 'Fear of Wasting a Hunch', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/art/share.jpg', description: 'A technology consultancy and custom software team.', slogan: 'Technology built around your business.', email: 'hello@fowah.net', contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@fowah.net' }, knowsAbout: SERVICES.map(s => s.name) }
+const ORG = { '@type': 'Organization', '@id': SITE + '/#company', name: 'FOWAH', alternateName: 'Fear of Wasting a Hunch', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/art/share.jpg', description: 'A technology consultancy, custom software and security team.', slogan: 'Technology built around your business.', email: 'hello@fowah.net', contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@fowah.net' }, knowsAbout: SERVICES.map(s => s.name) }
 const ld = (...graph) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`
 const about = s => { const url = `${SITE}/services/${s.slug}/`; return [ORG,
   { '@type': 'Service', '@id': url + '#service', name: s.name, serviceType: s.name, description: s.b, url, image: `${SITE}/art/share-${s.slug}.jpg`, provider: { '@id': ORG['@id'] } },
@@ -77,7 +77,7 @@ ${s.known.map(([h, p]) => `      <div><h3>${h}</h3><p>${p}</p></div>`).join('\n'
   <section class="sheet" aria-labelledby="h-more">
     <h2 id="h-more">More ways we can help</h2>
     <ul class="next">
-${SERVICES.map((o, k) => [o, (k - i + 6) % 6]).filter(([, d]) => d).sort((a, b) => a[1] - b[1]).map(([o]) => `      <li><a href="/services/${o.slug}/"><b>${o.name}</b><span>${o.b}</span></a></li>`).join('\n')}
+${SERVICES.map((o, k) => [o, (k - i + SERVICES.length) % SERVICES.length]).filter(([, d]) => d).sort((a, b) => a[1] - b[1]).map(([o]) => `      <li><a href="/services/${o.slug}/"><b>${o.name}</b><span>${o.b}</span></a></li>`).join('\n')}
     </ul>
   </section>
 </main>

@@ -1,7 +1,7 @@
 // The six places. The surroundings are photos made by bake/ (photo.js); the robot, cars, ship, water and sparks are live.
 // Each returns { scene, who, keys, update(b, time) } where b is the scroll position counted in beats of text.
 import * as THREE from 'three'
-import { air, land, water, mat, merge, M4, drift, mist, V3, C, rand, small, calm } from './base.js'
+import { air, water, mat, merge, M4, drift, mist, V3, C, rand, small, calm } from './base.js'
 import { robot, J } from './robot.js'
 import { photo } from './photo.js'
 import { traffic, lights, deck, blob, ship, smoke, trail, boxG, cylG, ease } from './parts.js'
@@ -30,7 +30,7 @@ export async function port(_, r3) {
       const turn = ease(.35, 1, b), k = ease(1.2, 1.9, b), near = b < .7; if (t > 0 && start < 0) start = t; const h = calm ? 9 : start < 0 ? 0 : t - start, open = near ? holdAt(h) * (1 - ease(.1, .3, b)) : 0
       W.boot = calm ? 1 : Math.min(1, Math.max(0, h - .2) / 1.6); who.u.uEye.value = h < 1.5 ? 0 : h < 2 ? (Math.sin(h * 70) > .1 ? 1 : .1) : 1; who.rotation.y = turn * (Math.PI - .25) + ease(1.5, 2.1, b) * .25
       who.point(J.chest, who.portalAt, core); if (near) place(h, b, hunch); const alive = near ? ease(1.4, 1.9, h) * (1 - ease(.44, .6, b)) : 0, look = near ? alive * (1 - turn) : 0, p = W.ptr ?? { x: 0, y: 0 }
-      who.free = near ? hunch : null; who.dots.position.copy(hunch); who.dots.geometry.instanceCount = near ? full : 240; who.hunch.gather.value = open; who.hunch.size.value = near ? lerp(.045, small ? .115 : .135, open) * lerp(.6, 1, alive) : .034; who.hunch.boost.value = near ? lerp(.22, 1, open) * alive : 1; who.hunch.spin.value = Math.sin(h * .9) * .5; if (near) who.hunch.show(Math.floor(Math.max(0, h - 2.6) / LAP) % 6)
+      who.free = near ? hunch : null; who.dots.position.copy(hunch); who.dots.geometry.instanceCount = near ? full : 240; who.hunch.gather.value = open; who.hunch.size.value = near ? lerp(.045, small ? .115 : .135, open) * lerp(.6, 1, alive) : .034; who.hunch.boost.value = near ? lerp(.22, 1, open) * alive : 1; who.hunch.spin.value = Math.sin(h * .9) * .5; if (near) who.hunch.show(Math.floor(Math.max(0, h - 2.6) / LAP) % 7)
       who.u.uLamp.value.copy(hunch); who.u.uLampC.value.copy(lampC).multiplyScalar(alive * lerp(.8, 2.2, open)); tail.visible = near && alive > .01; if (tail.visible) tail.follow((age, v) => place(h - age, b, v), alive * (1 - open))
       who.pose(b < 1.1 ? 'proud' : 'look', b < 1.1 ? 'look' : 'proud', b < 1.1 ? ease(.5, 1, b) : k, { head: [wave(t, .5, 2) + (1 - ease(1.2, 2.1, h)) * 26 * (1 - turn) - look * (hunch.y - 1.6) * 38 + p.y * 5 * look, wave(t, .37, 3) * (1 - turn) + look * (Math.max(-1, Math.min(1, hunch.x / .6)) * 27 + p.x * 8), 0] }, t) },
     after(c) { const v = W.spot ??= V3(); const k = W.glyph > .05 && who.free ? who.u.uLampC.value.r / Math.max(.001, lampC.r) : 0; v.copy(hunch).project(c); v.set(v.x * .5 + .5, v.y * .5 + .5, k > .02 ? Math.min(1, k) * lerp(.085, small ? .10 : .165, who.hunch.gather.value) : -1) } }
@@ -65,8 +65,8 @@ export async function studio(only, r3) {
   const rings = new THREE.Mesh(new THREE.PlaneGeometry(.52, .52).rotateX(-Math.PI / 2), mat(A, `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`, `varying vec2 vUv; void main(){ vec2 p=vUv*2.-1.; float r=length(p), a=atan(p.y,p.x), w=fwidth(r)*1.2; float l=smoothstep(w,0.,abs(r-.92))*step(.3,fract(a*2.546+uTime*.05))+smoothstep(w,0.,abs(r-.8))*.5+step(abs(r-.86),.03)*step(.72,fract(a*11.46-uTime*.12))*.7; gl_FragColor=vec4(vec3(1.,.42,.14)*l*.8,1.); }`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); rings.position.copy(H).y -= .2; rings.renderOrder = 6; scene.add(rings, drift(A, { count: 90, box: [5, 3.4, 5], wind: [.04, .06, .02], size: .009, color: '#ff9a5c', color2: '#8fb4ff', swirl: .3, alpha: .5 }))
   const orbit = (a, dist, y) => ({ p: [H.x + Math.sin(a) * dist, H.y + y, H.z + Math.cos(a) * dist], l: [H.x, H.y - .02, H.z] }), near = (b, a, d, y, s) => ({ b, ...orbit(a, d, y), f: 30, s: [s, 0], ps: [0, .36] })
   const W = { A, scene, who, photo: bg, black: true, grade: { warm: .01, vig: .4 },
-    keys: [{ b: -.6, p: [.3, 1.5, 4.6], l: [0, 1.2, 0], f: 30, s: [0, 0], ps: [0, .05] }, { b: 0, p: [-.7, 1.55, 3.1], l: [-.05, 1.28, 0], f: 30, s: [.30, 0], ps: [0, .2] }, near(1, -.30, 1.42, .02, .34), near(2, .30, 1.25, .14, .40), near(3, -.10, 1.34, -.06, .34), near(4, .46, 1.28, .04, .40), near(5, -.36, 1.40, .10, .34), near(6, .16, 1.26, .05, .40), { b: 6.62, ...orbit(0, .85, 0), f: 28, s: [0, 0], ps: [0, 0] }, { b: 7.1, ...orbit(0, .5, 0), f: 22, s: [0, 0], ps: [0, 0] }],
-    update(b, t) { const k = only ?? b - 1; who.hunch.show(Math.max(0, Math.round(k) + Math.max(-.5, Math.min(.5, (k - Math.round(k)) * 1.6)))); who.hunch.gather.value = only != null ? 1 : ease(.25, .8, b) * (1 - ease(6.5, 6.9, b)); const c = W.cam, face = c ? Math.atan2(c.position.x - H.x, c.position.z - H.z) : 0; who.hunch.spin.value = face + wave(t, .5, .32); who.pose('show', 'show', 0, { head: [0, wave(t, .4, 4), 0] }, t); rings.rotation.y = calm ? 0 : t * .2 } }
+    keys: [{ b: -.6, p: [.3, 1.5, 4.6], l: [0, 1.2, 0], f: 30, s: [0, 0], ps: [0, .05] }, { b: 0, p: [-.7, 1.55, 3.1], l: [-.05, 1.28, 0], f: 30, s: [.30, 0], ps: [0, .2] }, near(1, -.30, 1.42, .02, .34), near(2, .30, 1.25, .14, .40), near(3, -.10, 1.34, -.06, .34), near(4, .46, 1.28, .04, .40), near(5, -.36, 1.40, .10, .34), near(6, .16, 1.26, .05, .40), near(7, -.26, 1.36, .08, .34), { b: 7.62, ...orbit(0, .85, 0), f: 28, s: [0, 0], ps: [0, 0] }, { b: 8.1, ...orbit(0, .5, 0), f: 22, s: [0, 0], ps: [0, 0] }],
+    update(b, t) { const k = only ?? b - 1; who.hunch.show(Math.max(0, Math.round(k) + Math.max(-.5, Math.min(.5, (k - Math.round(k)) * 1.6)))); who.hunch.gather.value = only != null ? 1 : ease(.25, .8, b) * (1 - ease(7.5, 7.9, b)); const c = W.cam, face = c ? Math.atan2(c.position.x - H.x, c.position.z - H.z) : 0; who.hunch.spin.value = face + wave(t, .5, .32); who.pose('show', 'show', 0, { head: [0, wave(t, .4, 4), 0] }, t); rings.rotation.y = calm ? 0 : t * .2 } }
   W.focus = H
   if (only != null) W.keys = [{ ...near(-1, -.34, 1.4, .05, .38) }, near(0, -.34, 1.26, .04, .38), { ...near(1, .3, 1.5, .2, .38), ps: [0, .4] }]
   return W
@@ -93,15 +93,14 @@ export async function yard(_, r3) {
   return W
 }
 
-/* ---------- 5. The ice moon: a small base under the northern lights ---------- */
-export async function moon(_, r3) {
-  const A = air({ zen: '#010511', mid: '#04182c', hor: '#0e3f4a', gnd: '#03101a', sunC: '#cfeeff', sunI: .34, sun: [.62, .42, .5], amb: '#1f5f70', ambI: .3, fog: .003, fall: .045, glow: 0 }), scene = new THREE.Scene()
-  const shore = await land('moon', { size: 200, low: -1.0656, high: 26.9013, at: [0, 0, -30], focus: [0, -30], cells: 260, dense: .4, shape: (x, z, h) => { const k = h - .55 - 1.3 * ease(-6, 16, z); return k > 0 ? Math.min(k, 3 + (k - 3) * .30) * .8 : k } })
-  const [bg, who, cars] = await Promise.all([photo(A, 'moon', r3, { live: 1, meshes: [shore] }), robot(A, { rim: '#7dffd0', rimI: .5 }), traffic(A, [{ a: [-120, 12, -56], b: [120, 16, -66], n: 3, v: 11 }, { a: [90, 22, -84], b: [-110, 18, -70], n: 3, v: 14 }], { seed: 4 })]); who.position.set(0, -.05, 0)
-  const sea = water(A, { deep: '#01060a', rip: [[0, 0, .5]], calmness: .9, tint: '#e6fbff', dark: .1 }); scene.add(bg, who, cars, sea, mist(A, [[-34, 1.4, -30, 80, 4, .5], [34, 1.6, -34, 90, 4, .5]], { color: '#9fd8d2', alpha: .3 }), drift(A, { count: 160, box: [13, 7, 13], wind: [.25, -.22, .1], size: .016, color: '#dffcff', color2: '#9fe8d4', alpha: .5 }))
-  return { A, scene, who, photo: bg, water: sea, grade: { warm: -.02, vig: .34 },
+/* ---------- 5. The red planet: a white base in the desert, in full daylight ---------- */
+export async function mars(_, r3) {
+  const S = [-.80, .44, .36], A = air({ zen: '#1d3a68', mid: '#7898c4', hor: '#f3c79c', gnd: '#7a4326', sunC: '#ffe6c8', sunI: 2.2, sun: S, amb: '#c8a68c', ambI: .5, fog: .0011, fall: .01, glow: 0 }), scene = new THREE.Scene()
+  const [bg, who, cars] = await Promise.all([photo(A, 'mars', r3), robot(A, { rim: '#ffd9b0', rimI: .35, shade: S }), traffic(A, [{ a: [-120, 26, -96], b: [120, 30, -110], n: 2, v: 11 }, { a: [110, 36, -130], b: [-120, 31, -116], n: 2, v: 14 }], { seed: 4 })])
+  scene.add(bg, who, cars, blob(.62, .5), drift(A, { count: 120, box: [14, 5, 12], wind: [.7, .04, .12], size: .012, color: '#ffe0bd', color2: '#f2b98a', alpha: .35 }))
+  return { A, scene, who, photo: bg, grade: { warm: .01, vig: .26 },
     keys: [{ b: -.6, p: [.6, 1.1, 9.5], l: [0, 6, -22], f: 44, s: [0, 0], ps: [0, 0] }, { b: 0, p: [-1.0, .95, 6.2], l: [.4, 4.4, -22], f: 42, s: [.24, 0], ps: [0, .1] }, { b: 1, p: [3.2, .8, 4.0], l: [-2.0, 2.5, -10], f: 40, s: [-.2, 0], ps: [0, .16] }, { b: 2, p: [-2.4, 1.5, 3.0], l: [1.6, 2.5, -8], f: 40, s: [.22, 0], ps: [0, .34] }, { b: 3, p: [1.1, 1.25, 3.1], l: [-.1, 1.75, -3], f: 40, s: [-.32, 0], ps: [0, .16] }, { b: 4, p: [-1.4, .8, 3.3], l: [.4, 2.7, -5], f: 42, s: [.26, 0], ps: [0, .14] }, { b: 4.6, p: [-.5, 1.8, 3.4], l: [.2, 8, -8], f: 46, s: [0, 0], ps: [0, 0] }, { b: 5.1, p: [0, 7, 3], l: [0, 24, -10], f: 52, s: [0, 0], ps: [0, 0] }],
-    update(b, t) { const up = ease(3.9, 4.7, b); who.rotation.y = Math.PI + .12 - ease(1.2, 2, b) * .5 - ease(2.2, 2.9, b) * (Math.PI - .85) + ease(3.2, 3.9, b) * (Math.PI - .35); who.pose('stand', 'look', ease(-.4, .2, b) * (1 - ease(2.2, 2.9, b)) + ease(3.3, 4, b), { head: [0, wave(t, .45, 5), 0] }, t); who.position.y = -.05 + up * up * 5; who.uThrust.value = ease(3.85, 4.1, b) } }
+    update(b, t) { const up = ease(3.9, 4.7, b); who.rotation.y = Math.PI + .12 - ease(1.2, 2, b) * .5 - ease(2.2, 2.9, b) * (Math.PI - .85) + ease(3.2, 3.9, b) * (Math.PI - .35); who.pose('stand', 'look', ease(-.4, .2, b) * (1 - ease(2.2, 2.9, b)) + ease(3.3, 4, b), { head: [0, wave(t, .45, 5), 0] }, t); who.position.y = up * up * 5; who.uThrust.value = ease(3.85, 4.1, b) } }
 }
 
 /* ---------- 6. Orbit: a docking deck, with the sun coming up behind the world ---------- */
@@ -113,4 +112,4 @@ export async function orbit(_, r3) {
     keys: [{ b: -.6, p: [1.6, 4.2, 8.6], l: [0, .8, -12], f: 42, s: [0, 0], ps: [0, 0] }, { b: 0, p: [1.0, 1.75, 5.4], l: [.3, 1.55, -12], f: 40, s: [.26, 0], ps: [0, .4] }, { b: 1, p: [-2.2, 1.35, 4.2], l: [2.0, 1.5, -10], f: 42, s: [.34, 0], ps: [0, .3] }, { b: 2, p: [-1.0, 2.6, -1.2], l: [1.2, 2.9, -20], f: 44, s: [0, 0], ps: [0, 0] }],
     update(b, t) { far.position.x = -74 + (calm ? 0 : (t * 1.1) % 200); who.pose('stand', 'proud', ease(-.3, .3, b), { head: [wave(t, .5, 2), wave(t, .33, 7), 0] }, t) } }
 }
-export const WORLDS = { port, skyway, studio, yard, moon, orbit }
+export const WORLDS = { port, skyway, studio, yard, mars, orbit }
